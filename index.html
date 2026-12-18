@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stocks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@700&family=Dancing+Script:wght@700&family=Exo+2:wght@700&family=IBM+Plex+Sans:wght@700&family=Inter:wght@700&family=Lato:wght@700&family=Libre+Baskerville:wght@700&family=Montserrat:wght@700&family=Open+Sans:wght@700&family=Oswald:wght@700&family=Poppins:wght@700&family=Saira:wght@700&family=Source+Sans+3:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="#home">Stocks</a>
+  <div class="jump" id="jump">
+    <i class="lens" id="lens"></i>
+    <a href="#home">Home</a>
+    <a href="#picks">Top picks</a>
+    <a href="#companies">Companies</a>
+    <a href="#fx">USD → INR</a>
+    <a href="#summary">Summary</a>
+    <a href="#mine">My list</a>
+    <a href="#about">About</a>
+  </div>
+  <div class="controls">
+    <button class="bubble" data-act="search" aria-label="Search" title="Search (press /)">🔍</button>
+    <div class="seg" role="group" aria-label="Show prices in"><button data-cur="USD">$</button><button data-cur="INR">₹</button></div>
+    <button class="bubble" data-act="themes" aria-expanded="false" aria-controls="themes">🎨 Colours</button>
+  </div>
+  <div id="themes" class="popover" hidden></div>
+</nav>
+<div class="tape" aria-label="Today's moves"><span id="session"></span><div id="tape"></div></div>
+<main id="page"></main>
+<footer>
+  <p id="status"></p>
+  <p><b>Not financial advice.</b> This is one person's opinion, drafted and fact-checked with AI help. News notes are from <span id="researched"></span> and do not update by themselves. Prices come from Yahoo Finance and live widgets from TradingView; either can be delayed or wrong. Logos belong to their owners. Check before you buy. You can lose money.</p>
+</footer>
+<dialog id="dialog"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="data.js"></script>
+<script src="brands.js"></script>
+<script src="app.js"></script>
+<script src="fx.js"></script>
+<script src="animals.js"></script>
+</body>
+</html>
