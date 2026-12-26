@@ -10,7 +10,7 @@ const store = {
 const LABEL = {holds:"Checked: holds", partly:"Checked: partly", fix:"Needs fixing", unverified:"Not verified"};
 /* group, then: id, name, swatch colours */
 const THEMES = [
-  ["Your favourites", ["cobalt","Midnight Cobalt","#05060f","#2f6bff","#a9c8ff"], ["powder","Powder Peach","#bcd6ea","#f8f5ff","#ff9d76"]],
+  ["Your favorites", ["cobalt","Midnight Cobalt","#05060f","#2f6bff","#a9c8ff"], ["powder","Powder Peach","#bcd6ea","#f8f5ff","#ff9d76"]],
   ["New palettes", ["smoky","Smoky Lavender","#17151c","#292531","#45404f","#716879","#aaa2b3","#e2dde7"], ["mocha","Warm Mocha","#211b1a","#382a28","#60433d","#916b60","#c1a094","#e8d8ce"],
     ["olive","Forest & Olive","#17251f","#344b3a","#65745a","#a6a078","#d6c99a","#f1ebdd"], ["slate","Midnight Slate","#111522","#1e263b","#303d59","#536684","#98a9c4","#dce3ef"],
     ["rose","Burgundy Rose","#1d1015","#421829","#702b40","#a64c61","#d28b96","#f1dde0"]],
@@ -501,8 +501,8 @@ function summary(){
       <li><b>A dip is not automatically a bargain.</b> Sandisk, the neo clouds and Oracle fell for real reasons: price forecasts, debt and reliance on one customer.</li>
       <li><b>Steadier names</b> in this list: Waste Management, Coca-Cola, Berkshire, McKesson, Cardinal and the S&amp;P 500.</li>
       <li><b>Most speculative:</b> the quantum stocks, IREN, CoreWeave and Kymera.</li>
-      <li><b>Before sharing a reason, check it:</b> of the ideas tested here, ${count("holds")} hold, ${count("partly")} hold only partly, ${count("fix")} need fixing and ${count("unverified")} are not verified.</li>
-      <li><b>For a beginner:</b> share price alone does not tell you whether a stock is expensive, and many brokers sell fractions of a share. Start small and buy in steps.</li>
+      <li><b>Before sharing a reason, check it:</b> of the ideas tested here, ${count("holds")} hold, ${count("partly")} hold only partly${count("fix") ? `, ${count("fix")} need fixing` : ""} and ${count("unverified")} are not verified.</li>
+      <li><b>For a beginner:</b> share price alone does not tell you whether a stock is expensive, and many brokers sell fractions of a share. This is general information, not a suggestion to buy anything.</li>
     </ul></div>
     <div class="glass"><h3>This year by category (average)</h3>${bars(averages)}</div>
   </div>
@@ -536,8 +536,8 @@ function aboutPage(){
     <p>The companies are grouped into ${D.categories.length - 1} themes: ${esc(names)}. The S&amp;P 500 and Dow Jones are included so you have something to compare against.</p>`)}
 
   ${sec("pages", "What's on each page", items([
-    ["Home:", "the big 3D “Stocks” word with my favourite companies circling it. Above it, a green bull and red bear show who won today: when the S&amp;P 500 is up the bull is bigger, and when it's down the bear is. Drag the word to spin it."],
-    ["Top picks:", "my favourites right now. The front shows the company; tap to flip for the price, today's move, how far it is from its high, and a 1-year chart."],
+    ["Home:", "the big 3D “Stocks” word with my favorite companies circling it. Above it, a green bull and red bear show who won today: when the S&amp;P 500 is up the bull is bigger, and when it's down the bear is. Drag the word to spin it."],
+    ["Top picks:", "my favorites right now. The front shows the company; tap to flip for the price, today's move, how far it is from its high, and a 1-year chart."],
     ["Companies:", "every stock, grouped by theme. Tap a theme to flip it open, or tap its name to see all of its stocks as cards you can sort, for example by best this year or biggest dip."],
     ["A company's page:", "price, line and candlestick charts, yearly results, what the company does, my take, why it could go up, what could go wrong, sources, and a live TradingView chart."],
     ["USD → INR:", "today's dollar-to-rupee rate, a converter, and a chart of the rate over time."],
@@ -549,7 +549,7 @@ function aboutPage(){
     ["Green ▲ / red ▼:", "how much the price moved today."],
     ["Pre-market, after hours, overnight:", "trading outside normal US hours (9:30 am to 4 pm New York time). These prices move on news but are thinner, so take them lightly."],
     ["Below high:", "how far the price is under its all-time high. A big dip is not automatically a bargain; it can have a real reason."],
-    ["This year / 1 year / 2 years:", "how much the price grew over that time."],
+    ["This year / 1 year / 2 years:", "how much the price changed over that time."],
     ["Line chart vs candles:", "the line shows the trend. Each candle shows one day: its open, close, high and low (green means it closed up, red means down)."],
     ["Research check badge:", "whether the reason I gave was checked against sources: it holds, holds partly, needs fixing, or isn't verified yet."]
   ]))}
@@ -557,20 +557,57 @@ function aboutPage(){
   ${sec("controls", "Buttons and little extras", items([
     ["🔍 Search", "(or press / on a keyboard): find any company by name or ticker."],
     ["$ / ₹", "shows every price in US dollars or Indian rupees."],
-    ["🎨 Colours:", "pick a colour theme. You can also turn the sparkle effects and the $/₹ cursor on or off here, and turning sparkle off makes the site calmer and faster on older phones."],
+    ["🎨 Colors:", "pick a color theme. You can also turn the sparkle effects and the $/₹ cursor on or off here, and turning sparkle off makes the site calmer and faster on older phones."],
     ["Moving ticker:", "the strip under the menu shows today's moves. Tap any ticker to open it."],
     ["Cards that build themselves:", "as you scroll, cards form out of tiny dots. With sparkle off they simply appear."],
     ["Blue powder:", "move your cursor through it and it drifts away."]
   ]))}
 
   ${sec("good", "Good to know", items([
-    ["Not financial advice.", "This is my opinion, written and fact-checked with AI help. I can be wrong."],
-    ["Prices can be delayed.", "They come from Yahoo Finance and TradingView and may lag or have errors. Check your broker before buying."],
+    ["Not financial advice.", "This is an educational project. It is my opinion, written and fact-checked with AI help, and not a recommendation to buy or sell anything. I can be wrong."],
+    ["Prices can be delayed.", "They come from Yahoo Finance and TradingView and may lag or have errors. Do not rely on them for a trade."],
     ["News notes don't update themselves.", `They were last researched ${esc(D.site?.researched || "recently")}.`],
-    ["Safe to open.", "It's just a web page: nothing to download, no sign-up, no permissions, and it collects nothing about you."],
-    ["Starting out?", "Many brokers sell parts of a share, so the price of one share doesn't matter much. Start small, buy in steps, and never invest money you'll need soon."]
+    ["Safe to open.", "It's just a web page: nothing to download, no sign-up and no permissions. I collect nothing about you, but the fonts, logos and live charts load from other companies' servers."],
+    ["Starting out?", "Many brokers sell parts of a share, so the price of one share says little on its own. For decisions about your own money, talk to a licensed financial adviser."]
   ]))}
   </div>`;
+}
+
+/* ---------- privacy and terms ---------- */
+const AGREED = "disclaimer-agreed-v1";       // a new key here makes everyone agree again
+function privacyPage(){
+  const rows = [
+    ["Privacy", "This site has no accounts, and I do not collect or sell your personal information. The only form is “My list”: what you type there is saved in your own browser’s local storage and is never sent to me. Your browser also stores your color, currency and effect settings, and whether you accepted the disclaimer. Clearing this site’s data in your browser removes all of it."],
+    ["Hosting and other services", "This site is hosted on GitHub Pages, and GitHub may log visitor information such as IP addresses. Fonts (Google Fonts), the 3D animation library (jsDelivr), company logos (Parqet, Financial Modeling Prep and Google) and the live charts (TradingView) load from those companies’ servers. They can see your IP address, and TradingView may set its own cookies."],
+    ["Not financial advice", "This is my personal research, for learning only. It is not a recommendation to buy, sell or hold anything."],
+    ["Accuracy", "It was made with AI help. Prices and facts may be wrong or out of date, so check them yourself."],
+    ["Responsibility", "Any decision you make is your own. I am not responsible for losses."],
+    ["Links", "I do not control other websites linked from here."]
+  ];
+  return `<h2>Privacy and terms</h2>
+  <p class="dim">Last updated December 26, 2026</p>
+  ${store.get(AGREED, false) ? "" : `<div class="glass agreebox"><p>Please read this, then agree to keep using the site.</p><button class="bubble" data-act="agree">Yes, I agree and understand that this is not financial advice and is just for viewing</button></div>`}
+  <div class="stack">${rows.map(([h, t]) => `<section class="glass guide"><h3>${h}</h3><p>${t}</p></section>`).join("")}</div>`;
+}
+/* the hanging disclaimer pad: shown until the visitor agrees, except while they read the policy */
+function padSync(){
+  const pad = $("#pad"), show = !store.get(AGREED, false) && view !== "privacy";
+  document.documentElement.classList.toggle("padopen", show);
+  $$("nav, .tape, main, footer").forEach(el => { el.inert = show; });
+  if (show === !pad.hidden) return;
+  pad.hidden = !show;
+  if (show) requestAnimationFrame(() => $("#agree").focus({preventScroll:true}));
+}
+function agree(){
+  store.set(AGREED, true);
+  const pad = $("#pad");
+  if (!pad.hidden && !calm) {
+    pad.classList.add("bye");
+    setTimeout(() => { pad.hidden = true; pad.classList.remove("bye"); }, 650);
+    document.documentElement.classList.remove("padopen");
+    $$("nav, .tape, main, footer").forEach(el => { el.inert = false; });
+  } else padSync();
+  if (view === "privacy") rerender();
 }
 
 /* ---------- your own list, saved in this browser ---------- */
@@ -630,14 +667,14 @@ function route(force){
   const [kind, id] = hash.split("/");
   const cat = kind === "c" && D.categories.find(g => g.id === id);
   const co = kind === "s" && find(id);
-  const next = cat ? "c/" + id : co ? "s/" + id : kind === "summary" || kind === "mine" || kind === "about" ? kind : "front";
+  const next = cat ? "c/" + id : co ? "s/" + id : ["summary", "mine", "about", "privacy"].includes(kind) ? kind : "front";
   const section = next === "front" && ["picks", "companies", "fx"].includes(kind) ? kind : "";
   const changed = next !== view;
   if (changed || force) {
     view = next; chartRows = [];
     if (changed) search = "";
-    $("#page").innerHTML = next === "front" ? front() : cat ? categoryPage(cat) : co ? companyPage(co) : next === "summary" ? summary() : next === "about" ? aboutPage() : minePage();
-    document.title = co ? co.name + " · Stocks" : "Stocks";
+    $("#page").innerHTML = next === "front" ? front() : cat ? categoryPage(cat) : co ? companyPage(co) : next === "summary" ? summary() : next === "about" ? aboutPage() : next === "privacy" ? privacyPage() : minePage();
+    document.title = co ? co.name + " · Stocks" : next === "privacy" ? "Privacy and terms · Stocks" : "Stocks";
     if (next === "front") {
       spinSetup(); convert("usd");
       widget($("#fxlive"), "single-quote", {symbol:"FX_IDC:USDINR", colorTheme:theme === "powder" ? "light" : "dark", isTransparent:true, width:"100%"});
@@ -651,6 +688,7 @@ function route(force){
   else if (next === "front" && kind === "home" && !force) scrollTo({top:0, behavior:calm ? "instant" : "smooth"});
   mark();
   status();
+  padSync();
 }
 /* underline the menu entry for where you are */
 function mark(){
@@ -763,6 +801,7 @@ function act(t){
     sparkle(){ toggleSparkle(); },
     flip(){ flipCard(t.closest(".flip")); },
     guide(){ document.getElementById(t.dataset.to)?.scrollIntoView({behavior:calm ? "instant" : "smooth"}); },
+    agree(){ agree(); },
     money(){ toggleMoney(); },
     close(){ $("#dialog").close(); },
     editpicks(){ editing = editing === "picks" ? "" : "picks"; rerender(); },

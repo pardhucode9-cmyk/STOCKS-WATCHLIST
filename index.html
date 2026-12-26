@@ -25,7 +25,7 @@
   <div class="controls">
     <button class="bubble" data-act="search" aria-label="Search" title="Search (press /)">🔍</button>
     <div class="seg" role="group" aria-label="Show prices in"><button data-cur="USD">$</button><button data-cur="INR">₹</button></div>
-    <button class="bubble" data-act="themes" aria-expanded="false" aria-controls="themes">🎨 Colours</button>
+    <button class="bubble" data-act="themes" aria-expanded="false" aria-controls="themes">🎨 Colors</button>
   </div>
   <div id="themes" class="popover" hidden></div>
 </nav>
@@ -33,8 +33,29 @@
 <main id="page"></main>
 <footer>
   <p id="status"></p>
-  <p><b>Not financial advice.</b> This is one person's opinion, drafted and fact-checked with AI help. News notes are from <span id="researched"></span> and do not update by themselves. Prices come from Yahoo Finance and live widgets from TradingView; either can be delayed or wrong. Logos belong to their owners. Check before you buy. You can lose money.</p>
+  <p><b>Not financial advice.</b> This is one person's opinion, drafted and fact-checked with AI help. News notes are from <span id="researched"></span> and do not update by themselves. Prices come from Yahoo Finance and live widgets from TradingView; either can be delayed or wrong. Logos belong to their owners. Nothing here is a recommendation to buy or sell. You can lose money.</p>
+  <p><a href="#privacy">Privacy and terms</a></p>
 </footer>
+<!-- the disclaimer: hangs down from the top of the screen until the visitor agrees -->
+<div class="padwrap" id="pad" hidden>
+  <div class="padback"></div>
+  <div class="pad" role="dialog" aria-modal="true" aria-labelledby="padtitle" aria-describedby="padtext">
+    <i class="string left" aria-hidden="true"></i><i class="string right" aria-hidden="true"></i>
+    <div class="board">
+      <i class="eyelet left" aria-hidden="true"></i><i class="eyelet right" aria-hidden="true"></i>
+      <i class="clip" aria-hidden="true"></i>
+      <div class="paper">
+        <h2 id="padtitle">⚠️ Not financial advice</h2>
+        <div id="padtext">
+          <p><b>This site is a personal, educational project. Nothing here is a recommendation to buy, sell or hold any stock.</b></p>
+          <p>The write-ups are personal opinions, made with AI assistance, and can be wrong or out of date. Prices and other data may be delayed or incorrect. Investing can lose you money. Do your own research and speak to a licensed financial adviser before making any decision.</p>
+        </div>
+        <p><a href="#privacy">Policy of our website</a></p>
+        <button id="agree" data-act="agree">Yes, I agree and understand that this is not financial advice and is just for viewing</button>
+      </div>
+    </div>
+  </div>
+</div>
 <dialog id="dialog"></dialog>
 <div id="toast" role="status" hidden></div>
 <script src="data.js"></script>
