@@ -574,10 +574,12 @@ function aboutPage(){
 }
 
 /* ---------- privacy and terms ---------- */
-const AGREED = "disclaimer-agreed-v1";       // a new key here makes everyone agree again
+/* the agreement lasts only until the page is reloaded, so the pad drops down on every visit and refresh */
+let agreed = false;
+try { localStorage.removeItem("disclaimer-agreed-v1"); } catch {}   // forget what older versions saved
 function privacyPage(){
   const rows = [
-    ["Privacy", "This site has no accounts, and I do not collect or sell your personal information. The only form is “My list”: what you type there is saved in your own browser’s local storage and is never sent to me. Your browser also stores your color, currency and effect settings, and whether you accepted the disclaimer. Clearing this site’s data in your browser removes all of it."],
+    ["Privacy", "This site has no accounts, and I do not collect or sell your personal information. The only form is “My list”: what you type there is saved in your own browser’s local storage and is never sent to me. Your browser also stores your color, currency and effect settings. Clearing this site’s data in your browser removes all of it."],
     ["Hosting and other services", "This site is hosted on GitHub Pages, and GitHub may log visitor information such as IP addresses. Fonts (Google Fonts), the 3D animation library (jsDelivr), company logos (Parqet, Financial Modeling Prep and Google) and the live charts (TradingView) load from those companies’ servers. They can see your IP address, and TradingView may set its own cookies."],
     ["Not financial advice", "This is my personal research, for learning only. It is not a recommendation to buy, sell or hold anything."],
     ["Accuracy", "It was made with AI help. Prices and facts may be wrong or out of date, so check them yourself."],
@@ -586,12 +588,12 @@ function privacyPage(){
   ];
   return `<h2>Privacy and terms</h2>
   <p class="dim">Last updated December 26, 2026</p>
-  ${store.get(AGREED, false) ? "" : `<div class="glass agreebox"><p>Please read this, then agree to keep using the site.</p><label class="agreecheck"><input type="checkbox" class="agreeinput"><i aria-hidden="true"></i><span>Yes, I agree and understand that this is not financial advice and is just for viewing</span></label></div>`}
+  ${agreed ? "" : `<div class="glass agreebox"><p>Please read this, then agree to keep using the site.</p><label class="agreecheck"><input type="checkbox" class="agreeinput"><i aria-hidden="true"></i><span>Yes, I agree and understand that this is not financial advice and is just for viewing</span></label></div>`}
   <div class="stack">${rows.map(([h, t]) => `<section class="glass guide"><h3>${h}</h3><p>${t}</p></section>`).join("")}</div>`;
 }
 /* the hanging disclaimer pad: shown until the visitor agrees, except while they read the policy */
 function padSync(){
-  const pad = $("#pad"), show = !store.get(AGREED, false) && view !== "privacy";
+  const pad = $("#pad"), show = !agreed && view !== "privacy";
   document.documentElement.classList.toggle("padopen", show);
   $$("nav, .tape, main, footer").forEach(el => { el.inert = show; });
   if (show === !pad.hidden || pad.classList.contains("bye")) return;
@@ -600,8 +602,8 @@ function padSync(){
 }
 /* ticking the box saves the answer, lifts the pad away and goes to the home page */
 function agree(){
-  if (store.get(AGREED, false)) return;
-  store.set(AGREED, true);
+  if (agreed) return;
+  agreed = true;
   $$(".agreeinput").forEach(box => { box.checked = true; box.disabled = true; });
   const pad = $("#pad"), wait = calm ? 0 : 380;   // a moment to see the tick
   setTimeout(() => {
