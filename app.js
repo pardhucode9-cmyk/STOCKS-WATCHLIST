@@ -586,7 +586,7 @@ function privacyPage(){
   ];
   return `<h2>Privacy and terms</h2>
   <p class="dim">Last updated December 26, 2026</p>
-  ${store.get(AGREED, false) ? "" : `<div class="glass agreebox"><p>Please read this, then agree to keep using the site.</p><button class="bubble" data-act="agree">Yes, I agree and understand that this is not financial advice and is just for viewing</button></div>`}
+  ${store.get(AGREED, false) ? "" : `<div class="glass agreebox"><p>Please read this, then agree to keep using the site.</p><label class="agreecheck"><input type="checkbox" class="agreeinput"><i aria-hidden="true"></i><span>Yes, I agree and understand that this is not financial advice and is just for viewing</span></label></div>`}
   <div class="stack">${rows.map(([h, t]) => `<section class="glass guide"><h3>${h}</h3><p>${t}</p></section>`).join("")}</div>`;
 }
 /* the hanging disclaimer pad: shown until the visitor agrees, except while they read the policy */
@@ -594,21 +594,28 @@ function padSync(){
   const pad = $("#pad"), show = !store.get(AGREED, false) && view !== "privacy";
   document.documentElement.classList.toggle("padopen", show);
   $$("nav, .tape, main, footer").forEach(el => { el.inert = show; });
-  if (show === !pad.hidden) return;
+  if (show === !pad.hidden || pad.classList.contains("bye")) return;
   pad.hidden = !show;
   if (show) requestAnimationFrame(() => $("#agree").focus({preventScroll:true}));
 }
+/* ticking the box saves the answer, lifts the pad away and goes to the home page */
 function agree(){
+  if (store.get(AGREED, false)) return;
   store.set(AGREED, true);
-  const pad = $("#pad");
-  if (!pad.hidden && !calm) {
-    pad.classList.add("bye");
-    setTimeout(() => { pad.hidden = true; pad.classList.remove("bye"); }, 650);
+  $$(".agreeinput").forEach(box => { box.checked = true; box.disabled = true; });
+  const pad = $("#pad"), wait = calm ? 0 : 380;   // a moment to see the tick
+  setTimeout(() => {
+    if (!pad.hidden && !calm) {
+      pad.classList.add("bye");
+      setTimeout(() => { pad.hidden = true; pad.classList.remove("bye"); }, 650);
+    }
     document.documentElement.classList.remove("padopen");
     $$("nav, .tape, main, footer").forEach(el => { el.inert = false; });
-  } else padSync();
-  if (view === "privacy") rerender();
+    if (location.hash === "#home") route(false); else location.hash = "home";
+    if (calm) padSync();
+  }, wait);
 }
+document.addEventListener("change", e => { if (e.target.classList.contains("agreeinput") && e.target.checked) agree(); });
 
 /* ---------- your own list, saved in this browser ---------- */
 const notes = () => store.get("playbook-notes", []);
@@ -801,7 +808,6 @@ function act(t){
     sparkle(){ toggleSparkle(); },
     flip(){ flipCard(t.closest(".flip")); },
     guide(){ document.getElementById(t.dataset.to)?.scrollIntoView({behavior:calm ? "instant" : "smooth"}); },
-    agree(){ agree(); },
     money(){ toggleMoney(); },
     close(){ $("#dialog").close(); },
     editpicks(){ editing = editing === "picks" ? "" : "picks"; rerender(); },
